@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-blush text-ink font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-brand-300 text-ink;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-brand-400;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-600;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-500 via-brand-600 to-brand-800 bg-clip-text text-transparent;
+  }
+  .glass {
+    @apply border border-brand-100 bg-blush/85 backdrop-blur-xl;
+  }
+  .kicker {
+    @apply text-[11px] font-bold uppercase tracking-[0.22em] text-brand-600;
+  }
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-100 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-700;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-brand-200;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-glow;
+  }
+  .btn-outline {
+    @apply btn border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white;
+  }
+  /* thẻ: bo lớn, viền hồng nhạt */
+  .card-surface {
+    @apply rounded-2xl border border-brand-100 bg-white shadow-card;
+  }
+}
+
+/* Aurora hồng */
+.aurora {
+  position: absolute;
+  filter: blur(85px);
+  opacity: 0.5;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.rule {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #e3a3bf, #be587f, #883a59);
+}
